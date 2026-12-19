@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#c62828" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>GameNoel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div class="desktop-bg-glow"></div>
+
+    <div id="game-frame">
+
+      <!-- ============ MAIN MENU SCREEN ============ -->
+      <section id="screen-menu" class="screen active">
+        <canvas id="menu-bg-canvas"></canvas>
+        <div class="menu-overlay">
+          <div class="menu-badge">🎄 CHRISTMAS 2026</div>
+          <h1 class="game-title">
+            <span class="title-top">Game</span>
+            <span class="title-main">Noel</span>
+          </h1>
+
+          <div class="mode-toggle-wrap">
+            <div class="mode-toggle">
+              <button id="btn-mode-fast" class="mode-btn active" data-mode="fast">
+                ⚡ Fast • 15
+              </button>
+              <button id="btn-mode-classic" class="mode-btn" data-mode="classic">
+                🎯 Classic • 100
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-start-stage1" class="btn-primary pulse">
+              ▶ PLAY
+            </button>
+            <button id="btn-start-stage2" class="btn-secondary">
+              🎨 Decorate
+            </button>
+            <div class="menu-row">
+              <button id="btn-open-gallery-menu" class="btn-chip">
+                🖼️ Cards (<span id="menu-gallery-count">0</span>)
+              </button>
+              <button id="btn-open-collection-menu" class="btn-chip">
+                🎁 Prizes (<span id="menu-collection-count">0</span>)
+              </button>
+              <button id="btn-toggle-sound-menu" class="btn-chip">
+                🔊 50%
+              </button>
+            </div>
+            <button id="btn-quit-menu" class="btn-quit-link">
+              ⏻ Quit
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STAGE 1: GIFT CATCHING ============ -->
+      <section id="screen-stage1" class="screen">
+        <canvas id="stage1-canvas"></canvas>
+
+        <div class="s1-hud">
+          <div class="s1-top-bar">
+            <button id="btn-s1-home" class="icon-btn" title="Menu">🏠</button>
+            <div class="s1-level-pill">
+              <span id="s1-level-text">LV 1/6</span>
+            </div>
+            <div id="s1-timer-pill" class="s1-timer-pill">
+              ⏱ <span id="s1-timer">02:00</span>
+            </div>
+            <div class="s1-score-pill">★ <span id="s1-score">0</span></div>
+            <button id="btn-s1-sound" class="icon-btn" title="Sound">🔊</button>
+          </div>
+
+          <div id="s1-progress-strip" class="s1-progress-strip"></div>
+
+          <div id="s1-powerup-bar" class="s1-powerup-bar hidden">
+            <span id="s1-powerup-label">🧦 x2</span>
+            <div class="powerup-track">
+              <div id="s1-powerup-fill" class="powerup-fill"></div>
+            </div>
+            <span id="s1-powerup-timer">15s</span>
+          </div>
+        </div>
+
+        <div class="s1-quick-actions">
+          <button id="btn-s1-quit" class="mini-action-btn danger" title="Quit">⏻ Quit</button>
+          <button id="btn-s1-collection" class="mini-action-btn" title="Prizes">🎁 <span id="s1-box-count">0</span></button>
+          <button id="btn-s1-skip-lv" class="mini-action-btn" title="Next Level">⏭ LV+</button>
+        </div>
+
+        <!-- Gift Box Reveal -->
+        <div id="s1-box-reveal" class="reveal-overlay hidden">
+          <div class="reveal-card">
+            <div class="reveal-sparkles">✨ 🎉 ✨</div>
+            <div id="reveal-box-title" class="reveal-title">Blue Box!</div>
+            <canvas id="reveal-item-canvas" width="180" height="180"></canvas>
+            <div id="reveal-item-name" class="reveal-item-name">Toy Robot</div>
+            <div id="reveal-bonus" class="reveal-bonus">+150 pts</div>
+          </div>
+        </div>
+
+        <!-- Level Clear / All Clear / Fail Banner -->
+        <div id="s1-levelup-banner" class="levelup-overlay hidden">
+          <div class="levelup-card">
+            <div id="levelup-emoji" class="levelup-emoji">🎉</div>
+            <div id="levelup-title" class="levelup-title">LEVEL 1 CLEAR!</div>
+            <div id="levelup-desc" class="levelup-desc"></div>
+            <div id="levelup-actions" class="levelup-actions">
+              <button id="btn-levelup-ok" class="btn-primary">Next Level →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STAGE 2: CARD DECORATING ============ -->
+      <section id="screen-stage2" class="screen">
+        <div class="s2-header">
+          <button id="btn-s2-home" class="icon-btn" title="Menu">🏠</button>
+          <div id="s2-scene-label" class="s2-scene-label">1 / 4 • Snowman</div>
+          <button id="btn-s2-sound" class="icon-btn" title="Sound">🔊</button>
+        </div>
+
+        <div class="s2-meta-bar">
+          <input id="s2-card-name" type="text" maxlength="24" placeholder="Your name..." />
+          <button id="btn-s2-save" class="small-btn save">💾 Save</button>
+          <button id="btn-s2-gallery" class="small-btn gallery" title="Cards">🖼️</button>
+        </div>
+
+        <div class="s2-canvas-wrap">
+          <canvas id="stage2-canvas"></canvas>
+
+          <div id="s2-item-controls" class="s2-item-controls hidden">
+            <label class="ctrl-slider" title="Rotate">
+              🔄 <input id="ctrl-rotate" type="range" min="-180" max="180" value="0" />
+            </label>
+            <label class="ctrl-slider" title="Size">
+              🔍 <input id="ctrl-scale" type="range" min="0.4" max="2.4" step="0.05" value="1" />
+            </label>
+            <button id="ctrl-flip" class="ctrl-btn" title="Flip">↔️</button>
+            <button id="ctrl-front" class="ctrl-btn" title="Front">⬆️</button>
+            <button id="ctrl-delete" class="ctrl-btn danger" title="Delete">🗑️</button>
+          </div>
+
+          <!-- Category Item Picker Popup -->
+          <div id="s2-picker-popup" class="s2-picker-popup hidden">
+            <div class="picker-head">
+              <span id="s2-picker-title">Eyes</span>
+              <button id="s2-picker-close" class="picker-close">✕</button>
+            </div>
+            <div id="s2-custom-wish" class="custom-wish-box hidden">
+              <div class="custom-wish-row">
+                <input id="s2-wish-input" type="text" maxlength="28" placeholder="Write your wish..." />
+                <button id="s2-wish-go" class="wish-go-btn">Go</button>
+              </div>
+              <div id="s2-wish-colors" class="wish-colors"></div>
+            </div>
+            <div id="s2-item-grid" class="s2-item-grid"></div>
+          </div>
+
+          <!-- Fireworks greeting overlay on final scene -->
+          <div id="s2-greeting-banner" class="greeting-banner hidden">
+            <div class="greeting-spark">🎆 🎄 ✨</div>
+            <div class="greeting-main">Merry Christmas<br/>&amp; Happy New Year!</div>
+            <div class="greeting-sub">2027 🎅</div>
+            <button id="btn-greeting-close" class="small-btn save">Close</button>
+          </div>
+        </div>
+
+        <!-- Compact Icon Category Dock -->
+        <div class="s2-palette">
+          <div id="s2-cat-dock" class="s2-cat-dock"></div>
+        </div>
+      </section>
+
+      <!-- ============ VOLUME POPOVER ============ -->
+      <div id="modal-volume" class="vol-popover hidden">
+        <button id="btn-vol-mute" class="vol-mute-btn" title="Mute / Unmute">🔊</button>
+        <input id="vol-slider" type="range" min="0" max="100" value="50" />
+        <span id="vol-percent" class="vol-percent">50%</span>
+        <button id="btn-vol-close" class="picker-close">✕</button>
+      </div>
+
+      <!-- ============ QUIT MODAL ============ -->
+      <div id="modal-quit" class="modal center-modal hidden">
+        <div class="levelup-card">
+          <div class="levelup-emoji">👋</div>
+          <div class="levelup-title">See You Soon!</div>
+          <div class="levelup-desc">Merry Christmas &amp; Happy Holidays!</div>
+          <div class="levelup-actions">
+            <button id="btn-quit-resume" class="btn-primary">Resume Game</button>
+            <button id="btn-quit-menu-go" class="btn-secondary">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SAVE / NEXT SCENE MODAL ============ -->
+      <div id="modal-save-next" class="modal center-modal hidden">
+        <div class="levelup-card">
+          <div class="levelup-emoji">💾</div>
+          <div id="save-next-title" class="levelup-title">Card Saved!</div>
+          <div class="levelup-actions">
+            <button id="btn-save-primary" class="btn-primary">Next Scene →</button>
+            <button id="btn-save-keep" class="btn-secondary">Keep Editing</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ GALLERY MODAL ============ -->
+      <div id="modal-gallery" class="modal hidden">
+        <div class="modal-sheet">
+          <div class="modal-head">
+            <h3>🖼️ Saved Cards</h3>
+            <button id="btn-close-gallery" class="icon-btn">✕</button>
+          </div>
+          <div id="gallery-list" class="gallery-grid"></div>
+          <div id="gallery-empty" class="modal-empty hidden">
+            No saved cards yet.
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ COLLECTION MODAL ============ -->
+      <div id="modal-collection" class="modal hidden">
+        <div class="modal-sheet">
+          <div class="modal-head">
+            <h3>🎁 Special Prizes</h3>
+            <button id="btn-close-collection" class="icon-btn">✕</button>
+          </div>
+          <div id="collection-list" class="collection-list"></div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
